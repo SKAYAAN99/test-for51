@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Book appliance repair service with Cool Comfort in Aurangabad.">
+  <meta name="theme-color" content="#0A0C10">
+  <title>Book Repair — Cool Comfort</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body class="page-enter">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="nav" role="banner" id="nav">
+    <div class="nav__inner container">
+      <a href="index.html" class="nav__logo" aria-label="Cool Comfort — return to homepage">
+        Cool<span>Comfort</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary navigation">
+        <a href="index.html#services" class="nav__link">Services</a>
+        <a href="index.html#diagnostic" class="nav__link">Diagnose</a>
+        <a href="index.html#pricing" class="nav__link">Pricing</a>
+        <a href="about.html" class="nav__link">About</a>
+      </nav>
+      <div class="nav__actions">
+        <a href="tel:+917028099480" class="btn btn-ghost btn-sm">70280 99480</a>
+        <a href="booking.html" class="btn btn-primary btn-sm" aria-current="page">Book Repair</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section-xl" aria-labelledby="booking-page-title">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-header__eyebrow eyebrow">Request Service</span>
+          <h1 class="section-header__headline" id="booking-page-title">Book a technician in minutes</h1>
+          <p class="section-header__sub">Share your details and we will confirm the booking as quickly as possible.</p>
+        </div>
+
+        <div class="grid-7-5">
+          <div class="card reveal-left">
+            <div class="card-body stack">
+              <form id="booking-page-form" class="stack" novalidate>
+                <div class="stack">
+                  <label for="booking-name" class="label">Full name</label>
+                  <input id="booking-name" name="name" class="input" type="text" required autocomplete="name" placeholder="Enter your full name">
+                </div>
+                <div class="stack">
+                  <label for="booking-phone" class="label">Phone number</label>
+                  <input id="booking-phone" name="phone" class="input" type="tel" required autocomplete="tel" placeholder="10-digit mobile number">
+                </div>
+                <div class="stack">
+                  <label for="booking-service" class="label">Service needed</label>
+                  <select id="booking-service" name="service" class="select">
+                    <option value="AC Repair">AC Repair</option>
+                    <option value="Refrigerator Repair">Refrigerator Repair</option>
+                    <option value="Washing Machine Repair">Washing Machine Repair</option>
+                    <option value="Microwave Repair">Microwave Repair</option>
+                    <option value="Water Cooler Repair">Water Cooler Repair</option>
+                    <option value="AMC Plan">AMC Plan</option>
+                  </select>
+                </div>
+                <div class="stack">
+                  <label for="booking-address" class="label">Address / locality</label>
+                  <textarea id="booking-address" name="address" class="input" rows="4" required placeholder="Mention your locality or service address"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Submit Booking Request</button>
+              </form>
+            </div>
+          </div>
+
+          <aside class="card reveal-right" aria-label="Booking information">
+            <div class="card-body stack">
+              <h2 class="section-header__headline">What happens next?</h2>
+              <ul class="stack" style="padding-left:1.25rem;">
+                <li>We confirm the slot quickly by phone or WhatsApp.</li>
+                <li>Our technician arrives with the expected tools and parts.</li>
+                <li>We share the estimate before repair begins.</li>
+              </ul>
+              <a href="https://wa.me/917028099480" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="section-sm" role="contentinfo">
+    <div class="container">
+      <p>© 2026 Cool Comfort. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/core/app-state.js" type="module"></script>
+  <script src="js/utils/toast.js" type="module"></script>
+  <script src="js/core/app.js" type="module"></script>
+  <script type="module">
+    import { showToast } from './js/utils/toast.js';
+    const form = document.getElementById('booking-page-form');
+    if (form) {
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = (data.get('name') || '').toString().trim();
+        const phone = (data.get('phone') || '').toString().trim();
+        const address = (data.get('address') || '').toString().trim();
+        if (!name || !phone || !address) {
+          showToast('Please complete the required fields.');
+          return;
+        }
+        const payload = {
+          name,
+          phone,
+          service: (data.get('service') || '').toString(),
+          address,
+          createdAt: new Date().toISOString()
+        };
+        try {
+          const existing = JSON.parse(localStorage.getItem('coolcomfort-bookings') || '[]');
+          existing.push(payload);
+          localStorage.setItem('coolcomfort-bookings', JSON.stringify(existing));
+          form.reset();
+          showToast('Booking request saved locally.');
+        } catch (error) {
+          showToast('Unable to save booking request.');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
